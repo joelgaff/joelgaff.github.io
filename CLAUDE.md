@@ -55,6 +55,17 @@ bundle exec jekyll serve --watch
 # Jekyll automatically rebuilds when files change
 ```
 
+### Tests and local CI
+```bash
+bin/setup   # fresh clone: gems + enable the pre-push guard (core.hooksPath = .githooks)
+bin/test    # Minitest suite in test/ (builds the site once in production mode, asserts on the output)
+bin/ci      # production build with no warnings, post front matter, internal links/images, bin/test
+```
+`.githooks/pre-push` runs `bin/ci` before every push and blocks it on failure (a push to `main` deploys). Canonical hook: `~/Work/ci-template/pre-push`. Emergency bypass: `git push --no-verify`. Work test-first.
+
+## Machine-readable site (markdown for AI agents)
+`_plugins/markdown_output.rb` gives every page and post a markdown sibling at its URL + `.md` (`/` -> `/index.md`, `/about/` -> `/about.md`, `/blog/x/` -> `/blog/x.md`), advertised by `<link rel="alternate" type="text/markdown">` in `_includes/head.html`, plus `/llms.txt` (index; page entries use each page's `description:`) and `/llms-full.txt` (everything). Posts use their markdown source; pages convert their rendered `<main>` with reverse_markdown. Pagination pages and 404 are skipped; set `markdown: false` in front matter to skip a page. GitHub Pages can't do `Accept: text/markdown` negotiation. `robots.txt` allows search and AI input, opts out of training (Content-Signal). Give new pages a `description:`.
+
 ## Ruby Environment
 - Ruby version: 3.3.6 (specified in `.ruby-version`)
 - Jekyll version: ~> 4.4.1
@@ -63,7 +74,7 @@ bundle exec jekyll serve --watch
 
 ## Bundle Configuration
 - Gems are installed to `vendor/bundle/` (use `bundle exec` for commands)
-- Gemfile.lock is excluded from git
+- Gemfile.lock is committed (CI installs from it)
 
 ## Content Guidelines
 

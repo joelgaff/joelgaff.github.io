@@ -1,4 +1,5 @@
 ---
+description: "Joel Gaff, Jr. is a self-taught Ruby on Rails developer in Portland, Oregon. Background, podcast appearances, and how he works."
 title: About
 permalink: /about/
 ---

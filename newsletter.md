@@ -1,4 +1,5 @@
 ---
+description: "Get Joel Gaff, Jr.'s new posts and the occasional note on building Rails apps by email."
 title: Newsletter
 permalink: /newsletter/
 ---

@@ -24,8 +24,18 @@ podcast:
 
 # Build settings
 theme: minima
+# Minima's Sass predates Dart Sass 2; keep its deprecation noise out of the
+# build so bin/ci can fail on any real warning.
+sass:
+  quiet_deps: true
+  silence_deprecations: [import, global-builtin, color-functions]
 exclude:
   - "z drafts"
+  - CLAUDE.md
+  - README-REDESIGN.md
+  - mise.toml
+  - bin
+  - test
 plugins:
   - jekyll-feed
   - jekyll-paginate

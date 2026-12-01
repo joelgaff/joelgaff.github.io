@@ -1,4 +1,5 @@
 ---
+description: "What Joel Gaff, Jr. is working on now: Rails apps, race directing tools, Omarchy on Linux, and writing."
 nav: "/now"
 title: Now
 permalink: /now/
