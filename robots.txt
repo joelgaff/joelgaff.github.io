@@ -1,0 +1,5 @@
+# Search engines and AI assistants may read and cite this site; please don't
+# train models on it. Content-Signal: https://contentsignals.org
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /

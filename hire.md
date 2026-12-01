@@ -1,4 +1,5 @@
 ---
+description: "Hire Joel Gaff, Jr., a solo Ruby on Rails builder who takes work from idea to production and stays with it. Contracts or full-time."
 title: Hire
 permalink: /hire/
 ---

@@ -8,7 +8,7 @@ tags:
   - "leadership"
 ---
 
-![](/images/1*FoARZ-rkGS8RrnVk2kXcOg.jpeg)
+![](/images/1_FoARZ-rkGS8RrnVk2kXcOg.jpeg)
 
 I’ve been living in [Portland](https://www.thrillist.com/lifestyle/portland/moving-tips-portland-oregon-neighborhoods) part time for the past few years now, and I’ve gone on a handful of group runs from running shops, parks, and breweries all over town.
 

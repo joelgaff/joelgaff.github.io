@@ -1,0 +1,66 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Local CI for the site, run by .githooks/pre-push before anything reaches
+# GitHub (a push to main deploys). Fast on purpose: a few seconds.
+#
+#   1. Production build, strict front matter, no errors or warnings
+#   2. Every post has a title and a date
+#   3. Every internal link and image in the built site resolves
+#   4. The site test suite (bin/test) passes
+
+require "yaml"
+require "date"
+require "tmpdir"
+require "open3"
+require "uri"
+
+ROOT = File.expand_path("..", __dir__)
+Dir.chdir(ROOT)
+
+failures = []
+step = ->(name) { puts "== #{name}" }
+
+Dir.mktmpdir("joelgaff-ci") do |site|
+  step["Production build"]
+  out, status = Open3.capture2e({ "JEKYLL_ENV" => "production" },
+                                "bundle", "exec", "jekyll", "build", "--strict_front_matter", "-d", site)
+  noisy = out.lines.grep(/error|warn|deprecat/i)
+  if !status.success? || noisy.any?
+    failures << "Build failed or warned:\n#{(noisy.any? ? noisy : out.lines.last(15)).join}"
+  end
+
+  step["Post front matter"]
+  Dir["_posts/*.md"].sort.each do |path|
+    fm = YAML.safe_load(File.read(path)[/\A---\n(.*?)\n---/m, 1].to_s, permitted_classes: [Date, Time]) || {}
+    missing = %w[title date].reject { |k| fm[k].to_s.strip != "" }
+    failures << "#{File.basename(path)}: missing #{missing.join(", ")}" if missing.any?
+  end
+
+  step["Internal links and images"]
+  Dir.glob("#{site}/**/*.html").each do |file|
+    html = File.read(file)
+    html.scan(/(?:href|src)="([^"]+)"/).flatten.uniq.each do |ref|
+      next if ref.start_with?("http", "//", "mailto:", "#", "data:")
+
+      target = ref.split(/[?#]/).first&.then { |t| URI.decode_uri_component(t) }
+      next if target.nil? || target.empty?
+
+      path = File.join(site, target)
+      ok = File.file?(path) || File.file?(File.join(path, "index.html")) || File.file?("#{path}.html")
+      failures << "#{file.delete_prefix(site)}: broken link #{ref}" unless ok
+    end
+  end
+end
+
+step["Site tests"]
+out, status = Open3.capture2e("bin/test")
+failures << "Site tests failed:\n#{out.lines.grep(/Failure|Error|runs,|Expected/).first(20).join}" unless status.success?
+
+if failures.empty?
+  puts "CI passed."
+else
+  warn "\nCI FAILED:"
+  failures.each { |f| warn "  - #{f}" }
+  exit 1
+end

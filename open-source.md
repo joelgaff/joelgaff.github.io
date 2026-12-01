@@ -1,4 +1,5 @@
 ---
+description: "Apps and plugins Joel Gaff, Jr. maintains, and the patches he's landed in other people's projects."
 nav: "Open Source"
 title: Open Source
 permalink: /open-source/

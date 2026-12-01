@@ -25,7 +25,7 @@ PLUGIN_NAME = /\Aomarchy-/
 # Full applications. Listed by hand because there is no pattern to match on:
 # name the app repo only, never its landing-site repo or its ops repo.
 # Private repos cannot appear regardless — the query below is --visibility public.
-APPS = %w[partita_doppia].freeze
+APPS = %w[Grateful-Deploy partita_doppia].freeze
 
 # MISE_QUIET keeps mise's shim banner out of stdout, which would corrupt the JSON.
 def gh(*args)
