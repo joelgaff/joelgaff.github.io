@@ -5,6 +5,10 @@
 # url  - the episode itself
 # body - the show, episode number and date
 
+- name: "From a green-screen Apple IIe to the Omarchy Guild"
+  url: https://omarchy.builders/builders/joel-gaff/
+  body: Omarchy Builders, Omarchy Outreach with Nix, builder #25. November 3, 2026.
+
 - name: "AI Coding: Are We Shipping Faster and Learning Less?"
   url: https://www.youtube.com/watch?v=gb3AXT06fzI
   body: Omarchy Stories, episode 009. October 28, 2026.
