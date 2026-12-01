@@ -6,6 +6,11 @@
 # merged  - my PRs merged into projects I don't own
 
 apps:
+- name: Grateful-Deploy
+  url: https://github.com/joelgaff/Grateful-Deploy
+  body: A local, button-based dashboard for Kamal deploys.
+  site: https://gratefuldeploy.com
+  site_label: gratefuldeploy.com
 - name: partita_doppia
   url: https://github.com/joelgaff/partita_doppia
   body: Double-entry books for small businesses. Rails 8 and SQLite. MIT licensed.
