@@ -93,17 +93,10 @@ plugins = repos
   .sort_by { |r| r["pushedAt"] }.reverse
   .map do |r|
     lang = r.dig("primaryLanguage", "name")
-    entry = { "name" => r["name"], "url" => r["url"],
-              "body" => [describe(r), lang && "#{lang}."].compact.reject(&:empty?).join(" ") }
-
-    # Same as apps: a repo homepage becomes the second link. Used for plugins
-    # that have a listing page of their own, e.g. the Obsidian community site.
-    site = r["homepageUrl"].to_s
-    unless site.empty?
-      entry["site"] = site
-      entry["site_label"] = site.sub(%r{\Ahttps?://}, "").sub(%r{/\z}, "")
-    end
-    entry
+    # Deliberately no site link here, unlike apps: every plugin entry is one
+    # line to its repo, and a second link on a single entry looks out of place.
+    { "name" => r["name"], "url" => r["url"],
+      "body" => [describe(r), lang && "#{lang}."].compact.reject(&:empty?).join(" ") }
   end
 
 # ---- PRs of mine that were merged into someone else's project ---------------
