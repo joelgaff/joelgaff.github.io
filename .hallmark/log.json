@@ -1,0 +1,44 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "site",
+  "theme": "console",
+  "shape": "stat-led",
+  "hero": "index",
+  "nav": "slab",
+  "footer": "colophon block",
+  "imagery": "screenshots 4 (capture.mjs)",
+  "signature": "the four live apps as an index swapping in each real home page",
+  "sections": [
+   "hero index",
+   "band podcast",
+   "figures",
+   "trail writing",
+   "close contact"
+  ],
+  "waived": [
+   "44a",
+   "44c",
+   "79",
+   "77"
+  ],
+  "prompt": "personal site of a Portland Rails developer for hire",
+  "date": "2026-10-27"
+ },
+ {
+  "mode": "redesign",
+  "depth": "restyle",
+  "scope": "site",
+  "theme": "studio",
+  "shape": "kept",
+  "hero": "kept",
+  "nav": "kept",
+  "footer": "kept",
+  "imagery": "photographs",
+  "signature": "signature mark and crop-marked portrait on the proof grid",
+  "waived": [],
+  "prompt": "personal site of a Portland Rails developer for hire",
+  "date": "2026-10-27"
+ }
+]
