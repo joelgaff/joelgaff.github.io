@@ -6,7 +6,7 @@ gem "jekyll", "~> 4.4.1"
 gem "minima", "~> 2.5"
 
 group :jekyll_plugins do
-  gem "jekyll-feed", "~> 0.12"
+  gem "jekyll-feed", "~> 0.18"
   gem "jekyll-paginate", "~> 1.1"
 end
 
@@ -28,5 +28,5 @@ gem "http_parser.rb", "~> 0.6.0", :platforms => [:jruby]
 gem "reverse_markdown", "~> 3.0"
 
 group :test do
-  gem "minitest", "~> 5.25"
+  gem "minitest", "~> 6.1"
 end
