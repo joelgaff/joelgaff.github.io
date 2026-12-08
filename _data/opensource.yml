@@ -19,7 +19,7 @@ apps:
 plugins:
 - name: notes-columns
   url: https://github.com/joelgaff/notes-columns
-  body: Apple Notes-style folder and note list columns for Obsidian. JavaScript.
+  body: Apple Notes-style folder and note list columns for Obsidian. TypeScript.
 - name: omarchy-shurectl
   url: https://github.com/joelgaff/omarchy-shurectl
   body: 'Omarchy bar plugin: every Shure MV7+ setting via shurectl. QML.'
@@ -36,24 +36,24 @@ plugins:
 merged:
 - name: Actions on the start screen, with start = true
   url: https://github.com/jankeesvw/omarchy-meeting-recorder/pull/80
-  body: 'jankeesvw/omarchy-meeting-recorder &middot; 492 stars &middot; #80 &middot;
+  body: 'jankeesvw/omarchy-meeting-recorder &middot; 496 stars &middot; #80 &middot;
     December 2026'
 - name: 'feat(settings): pick the webcam from the panel'
   url: https://github.com/tahadx/reel/pull/4
-  body: 'tahadx/reel &middot; 61 stars &middot; #4 &middot; November 2026'
+  body: 'tahadx/reel &middot; 65 stars &middot; #4 &middot; November 2026'
 - name: 'fix(panel): load on Omarchy 4.0.6 shell'
   url: https://github.com/tahadx/reel/pull/5
-  body: 'tahadx/reel &middot; 61 stars &middot; #5 &middot; November 2026'
+  body: 'tahadx/reel &middot; 65 stars &middot; #5 &middot; November 2026'
 - name: Re-read the snapshot list when the restore browser opens
   url: https://github.com/jankeesvw/omarchy-time-machine/pull/11
-  body: 'jankeesvw/omarchy-time-machine &middot; 162 stars &middot; #11 &middot; October
+  body: 'jankeesvw/omarchy-time-machine &middot; 164 stars &middot; #11 &middot; October
     2026'
 - name: 'Graph: scrub label above the curve, and hover shows the level at any time'
   url: https://github.com/sonderbydk/omacaffeine/pull/1
   body: 'sonderbydk/omacaffeine &middot; 7 stars &middot; #1 &middot; September 2026'
 - name: Add more Mac models to SPI keyboard support
   url: https://github.com/omacom/omarchy/pull/1957
-  body: 'omacom/omarchy &middot; 48.1k stars &middot; #1957 &middot; September 2025'
+  body: 'omacom/omarchy &middot; 48.3k stars &middot; #1957 &middot; September 2025'
 - name: 'Macbook: enable internal keyboard at LUKS'
   url: https://github.com/omacom/omarchy/pull/1313
-  body: 'omacom/omarchy &middot; 48.1k stars &middot; #1313 &middot; September 2025'
+  body: 'omacom/omarchy &middot; 48.3k stars &middot; #1313 &middot; September 2025'
