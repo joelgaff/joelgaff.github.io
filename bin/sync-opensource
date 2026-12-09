@@ -93,9 +93,12 @@ plugins = repos
   .sort_by { |r| r["pushedAt"] }.reverse
   .map do |r|
     lang = r.dig("primaryLanguage", "name")
-    # Deliberately no site link here, unlike apps: every plugin entry is one
-    # line to its repo, and a second link on a single entry looks out of place.
-    { "name" => r["name"], "url" => r["url"],
+    # One link per plugin, never two: a second link on a single entry looks out
+    # of place next to its neighbours. When the repo has a homepage set, that is
+    # the better destination, because a plugin's listing page is where someone
+    # installs it. The repo is one click further on from there.
+    home = r["homepageUrl"].to_s
+    { "name" => r["name"], "url" => home.empty? ? r["url"] : home,
       "body" => [describe(r), lang && "#{lang}."].compact.reject(&:empty?).join(" ") }
   end
 

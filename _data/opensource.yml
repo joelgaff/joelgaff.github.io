@@ -18,7 +18,7 @@ apps:
   site_label: partitadoppia.app
 plugins:
 - name: notes-columns
-  url: https://github.com/joelgaff/notes-columns
+  url: https://community.obsidian.md/plugins/notes-columns
   body: Apple Notes-style folder and note list columns for Obsidian. TypeScript.
 - name: omarchy-shurectl
   url: https://github.com/joelgaff/omarchy-shurectl
@@ -46,7 +46,7 @@ merged:
   body: 'tahadx/reel &middot; 65 stars &middot; #5 &middot; November 2026'
 - name: Re-read the snapshot list when the restore browser opens
   url: https://github.com/jankeesvw/omarchy-time-machine/pull/11
-  body: 'jankeesvw/omarchy-time-machine &middot; 164 stars &middot; #11 &middot; October
+  body: 'jankeesvw/omarchy-time-machine &middot; 166 stars &middot; #11 &middot; October
     2026'
 - name: 'Graph: scrub label above the curve, and hover shows the level at any time'
   url: https://github.com/sonderbydk/omacaffeine/pull/1
