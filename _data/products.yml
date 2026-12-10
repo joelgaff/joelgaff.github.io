@@ -4,6 +4,14 @@
 # detail - the description shown on /work. The homepage lists addresses only
 #          and links here via an anchor derived from `name`.
 
+- name: solidvoicememos.com
+  url: https://solidvoicememos.com
+  detail: >-
+    A voice memo app that never loses a recording. Record on an Apple Watch or an
+    iPhone; the memo reaches the server, is transcribed, and shows up on the web
+    and in Obsidian. Rails 8.1, SQLite with Solid Queue, Hotwire, and native
+    SwiftUI iPhone and Watch apps.
+
 - name: railsguild.com
   url: https://railsguild.com
   detail: >-
