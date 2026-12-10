@@ -22,11 +22,12 @@ USER = "joelgaff"
 # Widen the pattern here if a plugin lands outside the omarchy- namespace.
 PLUGIN_NAME = /\Aomarchy-/
 
-# Plugins whose names don't fit the pattern, listed the same way APPS is.
 # Obsidian community plugins take their own repo name, so there is nothing to
-# match on. Add the repo name here and set the repo's homepage on GitHub to its
-# listing, which becomes the site link below.
-PLUGINS = %w[notes-columns].freeze
+# match on: list them by hand, the same way APPS is. Each links to its
+# community.obsidian.md listing (where people install it), whatever the repo's
+# homepage is, and they are listed together, ahead of the Omarchy plugins.
+OBSIDIAN_PLUGINS = %w[notes-columns solid-voice-memos-sync].freeze
+OBSIDIAN_LISTING = "https://community.obsidian.md/plugins/"
 
 # Full applications. Listed by hand because there is no pattern to match on:
 # name the app repo only, never its landing-site repo or its ops repo.
@@ -89,8 +90,9 @@ apps = APPS.filter_map do |wanted|
 end
 
 plugins = repos
-  .select { |r| r["name"] =~ PLUGIN_NAME || PLUGINS.include?(r["name"]) }
+  .select { |r| r["name"] =~ PLUGIN_NAME || OBSIDIAN_PLUGINS.include?(r["name"]) }
   .sort_by { |r| r["pushedAt"] }.reverse
+  .partition { |r| OBSIDIAN_PLUGINS.include?(r["name"]) }.flatten
   .map do |r|
     lang = r.dig("primaryLanguage", "name")
     # One link per plugin, never two: a second link on a single entry looks out
@@ -98,6 +100,7 @@ plugins = repos
     # the better destination, because a plugin's listing page is where someone
     # installs it. The repo is one click further on from there.
     home = r["homepageUrl"].to_s
+    home = OBSIDIAN_LISTING + r["name"] if OBSIDIAN_PLUGINS.include?(r["name"])
     { "name" => r["name"], "url" => home.empty? ? r["url"] : home,
       "body" => [describe(r), lang && "#{lang}."].compact.reject(&:empty?).join(" ") }
   end
@@ -125,7 +128,7 @@ header = <<~TXT
   # No sync timestamp here on purpose: it would make every run a change to commit.
   #
   # apps    - the repos named in APPS at the top of the script
-  # plugins - non-fork repos of mine matching #{PLUGIN_NAME.inspect}, plus #{PLUGINS.join(', ')}
+  # plugins - non-fork repos of mine matching #{PLUGIN_NAME.inspect}, plus #{OBSIDIAN_PLUGINS.join(', ')}
   # merged  - my PRs merged into projects I don't own
 TXT
 

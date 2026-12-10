@@ -2,7 +2,7 @@
 # No sync timestamp here on purpose: it would make every run a change to commit.
 #
 # apps    - the repos named in APPS at the top of the script
-# plugins - non-fork repos of mine matching /\Aomarchy-/, plus notes-columns
+# plugins - non-fork repos of mine matching /\Aomarchy-/, plus notes-columns, solid-voice-memos-sync
 # merged  - my PRs merged into projects I don't own
 
 apps:
@@ -17,6 +17,10 @@ apps:
   site: https://partitadoppia.app
   site_label: partitadoppia.app
 plugins:
+- name: solid-voice-memos-sync
+  url: https://community.obsidian.md/plugins/solid-voice-memos-sync
+  body: 'Obsidian plugin: bring your Solid Voice Memos recordings and transcripts
+    into your vault as notes. JavaScript.'
 - name: notes-columns
   url: https://community.obsidian.md/plugins/notes-columns
   body: Apple Notes-style folder and note list columns for Obsidian. TypeScript.
@@ -36,14 +40,14 @@ plugins:
 merged:
 - name: Actions on the start screen, with start = true
   url: https://github.com/jankeesvw/omarchy-meeting-recorder/pull/80
-  body: 'jankeesvw/omarchy-meeting-recorder &middot; 496 stars &middot; #80 &middot;
+  body: 'jankeesvw/omarchy-meeting-recorder &middot; 497 stars &middot; #80 &middot;
     December 2026'
 - name: 'feat(settings): pick the webcam from the panel'
   url: https://github.com/tahadx/reel/pull/4
-  body: 'tahadx/reel &middot; 65 stars &middot; #4 &middot; November 2026'
+  body: 'tahadx/reel &middot; 69 stars &middot; #4 &middot; November 2026'
 - name: 'fix(panel): load on Omarchy 4.0.6 shell'
   url: https://github.com/tahadx/reel/pull/5
-  body: 'tahadx/reel &middot; 65 stars &middot; #5 &middot; November 2026'
+  body: 'tahadx/reel &middot; 69 stars &middot; #5 &middot; November 2026'
 - name: Re-read the snapshot list when the restore browser opens
   url: https://github.com/jankeesvw/omarchy-time-machine/pull/11
   body: 'jankeesvw/omarchy-time-machine &middot; 166 stars &middot; #11 &middot; October
@@ -53,7 +57,7 @@ merged:
   body: 'sonderbydk/omacaffeine &middot; 7 stars &middot; #1 &middot; September 2026'
 - name: Add more Mac models to SPI keyboard support
   url: https://github.com/omacom/omarchy/pull/1957
-  body: 'omacom/omarchy &middot; 48.3k stars &middot; #1957 &middot; September 2025'
+  body: 'omacom/omarchy &middot; 48.4k stars &middot; #1957 &middot; September 2025'
 - name: 'Macbook: enable internal keyboard at LUKS'
   url: https://github.com/omacom/omarchy/pull/1313
-  body: 'omacom/omarchy &middot; 48.3k stars &middot; #1313 &middot; September 2025'
+  body: 'omacom/omarchy &middot; 48.4k stars &middot; #1313 &middot; September 2025'
