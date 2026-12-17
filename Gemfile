@@ -28,5 +28,5 @@ gem "http_parser.rb", "~> 0.6.0", :platforms => [:jruby]
 gem "reverse_markdown", "~> 3.0"
 
 group :test do
-  gem "minitest", "~> 5.25"
+  gem "minitest", "~> 6.1"
 end
