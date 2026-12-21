@@ -12,4 +12,7 @@
   <link rel="alternate" type="text/markdown" href="{{ page.markdown_url | relative_url }}">
   {%- endif -%}
   <link rel="icon" href="{{ "/images/signature.png" | relative_url }}" type="image/png">
+  {%- if jekyll.environment == "production" and site.cloudflare_web_analytics_token %}
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ site.cloudflare_web_analytics_token }}"}'></script>
+  {%- endif %}
 </head>

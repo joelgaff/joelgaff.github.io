@@ -66,6 +66,9 @@ bin/ci      # production build with no warnings, post front matter, internal lin
 ## Machine-readable site (markdown for AI agents)
 `_plugins/markdown_output.rb` gives every page and post a markdown sibling at its URL + `.md` (`/` -> `/index.md`, `/about/` -> `/about.md`, `/blog/x/` -> `/blog/x.md`), advertised by `<link rel="alternate" type="text/markdown">` in `_includes/head.html`, plus `/llms.txt` (index; page entries use each page's `description:`) and `/llms-full.txt` (everything). Posts use their markdown source; pages convert their rendered `<main>` with reverse_markdown. Pagination pages and 404 are skipped; set `markdown: false` in front matter to skip a page. GitHub Pages can't do `Accept: text/markdown` negotiation. `robots.txt` allows search and AI input, opts out of training (Content-Signal). Give new pages a `description:`.
 
+## Visitor counts (Cloudflare Web Analytics)
+`_includes/head.html` adds Cloudflare's cookieless beacon to every page in production builds only, using `cloudflare_web_analytics_token` from `_config.yml` (a public site token, not a secret). The domain is not proxied through Cloudflare, so the dashboard's automatic install does nothing here: the script line is what makes the counts work. Visits and referrers (e.g. tinypdx.com) show in the Cloudflare dashboard under Web Analytics > joelgaff.com. `test/analytics_test.rb` covers it.
+
 ## Ruby Environment
 - Ruby version: 3.3.6 (specified in `.ruby-version`)
 - Jekyll version: ~> 4.4.1

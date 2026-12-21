@@ -68,3 +68,7 @@ defaults:
     values:
       layout: "post"
 
+
+# Cloudflare Web Analytics (no cookies): the public site token that the beacon in _includes/head.html sends with each visit.
+# It is not a secret; it appears in every published page.
+cloudflare_web_analytics_token: 47040dbfae814f05962a274cba27e2d9
