@@ -39,3 +39,10 @@
   detail: >-
     Team &amp; club results tracking for endurance sports and more. Rails, SQLite,
     Hotwire. iOS app (Hotwire Native) in development.
+
+- name: tinypdx.com
+  url: https://tinypdx.com
+  detail: >-
+    Tiny PDX. An illustrated isometric map of Portland you can pan and zoom, from
+    Forest Park to the Columbia. Hand-drawn landmarks on a static, dependency-free
+    front end.

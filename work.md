@@ -1,5 +1,5 @@
 ---
-description: "Rails apps Joel Gaff, Jr. built solo and runs in production: solidvoicememos.com, railsguild.com, omarchyguild.com, cucamonga.app, and podiumstats.com."
+description: "Apps Joel Gaff, Jr. built solo and runs in production: solidvoicememos.com, railsguild.com, omarchyguild.com, cucamonga.app, podiumstats.com, and tinypdx.com."
 title: Work
 permalink: /work/
 ---
